@@ -174,7 +174,7 @@ Mean blending entropy of LSST DP2 objects with a spectroscopic redshift, as a fu
 
 For {numref}`fig-sb-photoz`, we divide the width of each object by the median width of isolated objects ($S_\text{b} = 0$) in the same 0.1 mag bin of $i$-band magnitude, which removes the dependence of the width on magnitude. We then take the median ratio in $S_\text{b}$ bins, separately in three ranges of $i$ magnitude, and estimate its uncertainty with 100 bootstrap resamples; bins with fewer than 30 objects are not shown.
 
-```{figure} assets/plots/photoz_error_vs_sb.png
+```{figure} assets/plots/photoz_error_vs_Sb.png
 :name: fig-sb-photoz
 
 Median photo-z width $\Delta z_{68}/(1+z)$, divided by the median width of isolated objects ($S_\text{b} = 0$) with the same $i$-band magnitude, as a function of $S_\text{b}$(LSST, Euclid). Solid lines: BPZ. Dashed lines: KNN. Darker shades are fainter magnitude ranges. Dotted vertical lines mark $\ln 2$ and $\ln 3$, the maximum $S_\text{b}$ for two and three equally matched galaxies. Error bars are bootstrap errors on the median.
