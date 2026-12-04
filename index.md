@@ -35,7 +35,7 @@ butler_cat = 'object'
 
 Bandpasses of the LSST, Euclid and HST filters used in this study.
 ```
-As shown in {numref}`fig-bandpasses`, the LSST, Euclid and HST filters used in this study cover overlapping wavelength ranges. The LSST $riz$ bands are the closest to the Euclid VIS band, and the LSST $i$ band is the closest to the HST F814W band.
+As shown in {numref}`fig-bandpasses`, the LSST, Euclid and HST filters used in this study cover overlapping wavelength ranges. The LSST $riz$ bands are the closest to the Euclid VIS band and the LSST $i$ band is the closest to the HST F814W band.
 
 The datasets also overlap spatially in the ECDFS, as shown in {numref}`fig-ecdfs`. The LSST DP2 footprint covers the entire ECDFS field, while the HST and Euclid footprints cover a smaller area within the ECDFS. Some areas of the LSST DP2 data are covered by only a single visit, which can lead to shallower detections and artifacts. However, the Euclid and HST footprints are free of single visits, so we restrict our analysis to the area of overlap between the three datasets to avoid these effects. The LSST DP2 footprint is also uniform in that overlapping area.
 
@@ -141,6 +141,7 @@ Verification of the VIS magnitude and F814W magnitude fits. Left: The x-axis is 
 
 
 ## Results
+### Fraction of blends and ambiguous blends
 
 Integrated over all magnitudes, $16.7\%$ of the LSST–Euclid groups shown in {numref}`fig-nm-groups` contain more galaxies than LSST objects, i.e. contain unrecognized blends; this fraction is $40.8\%$ for the LSST–HST groups. Counted per object, $18.2\%$ of the 1,656,027 matched LSST objects are unrecognized blends with Euclid as the reference, and $46.8\%$ of the 22,326 with HST.
 
@@ -151,7 +152,7 @@ We now examine how blending depends on magnitude, and use the blending entropy t
 :alt: Fraction of blends and ambiguous blends as a function of i-band magnitude
 :width: 100%
 
-a) Distribution of detection magnitudes for LSST (blue), Euclid (orange) and HST (green) in ECDFS. Since the observation bands of these telescopes do not cover the same wavelength ranges, the Euclid VIS and HST F814W magnitudes are converted to the LSST $i$ band with a dedicated fit, used only for this panel and distinct from the fits described in the Methods section. b) Fraction of LSST DP2 objects with $S_\text{b} > 0$ (circles, blends) and $S_\text{b} > 0.2$ (squares, ambiguous blends), with either Euclid or HST as reference space-based data. The error bars are 68% Wilson binomial confidence intervals.
+a) Distribution of detection magnitudes for LSST (blue), Euclid (orange) and HST (green) in ECDFS. Since the observation bands of these telescopes do not cover the same wavelength ranges, the Euclid VIS and HST F814W magnitudes are converted to the LSST $i$ band with a dedicated fit, used only for this panel and distinct from the fits described in the Methods section. b) Fraction of LSST DP2 objects with $S_\text{b} > 0$ (circles, blends) and $S_\text{b} > 0.2$ (squares, ambiguous blends), with either Euclid or HST as reference space-based data. Error bars are 68% Wilson binomial confidence intervals.
 ```
 
 {numref}`Fig. %s-a) <fig-mag-highsb>` shows the magnitude distribution for each survey. The HST observations are much deeper than both LSST and Euclid.
@@ -159,7 +160,28 @@ a) Distribution of detection magnitudes for LSST (blue), Euclid (orange) and HST
 
 After applying the $S_\text{b} > 0.2$ cut, the fractions of ambiguous blends obtained with the two reference surveys agree up to $i \simeq 24$, where $20\%$ of DP2 objects are ambiguous blends with either Euclid or HST as reference. The difference between the two $S_\text{b} > 0$ curves at brighter magnitudes therefore comes from faint galaxies detected by HST but not by Euclid: the corresponding blends are not ambiguous, since the LSST detection is unambiguously associated with the brighter galaxy of the blend. Perfect agreement between the two references is not expected: the fractions are computed over different footprints, and the HST footprint covers only 0.129 deg{sup}`2`, about 60 times less than the Euclid one, so that the HST fractions are subject to significant sample variance.
 
-<!-- In summary, the fraction of unrecognized blends in DP2 depends strongly on the depth and resolution of the reference survey, from 16.7% with Euclid to 40.8% with HST, but most of this difference comes from faint companions that do not make the galaxy association ambiguous. The fraction of ambiguous blends is, in contrast, robust to the choice of reference survey down to the Euclid depth limit, with about one in five DP2 objects being an ambiguous blend at $i \simeq 24$. -->
+### Blending entropy, redshift and photometric redshifts
+
+We study how blending depends on redshift and how it affects photometric redshifts. We keep the objects with a spectroscopic redshift and compute the mean $S_\text{b}$ in $z_\text{spec}$ bins; bins with fewer than 10 objects are not shown.
+
+```{figure} assets/plots/sb_vs_zspec.png
+:name: fig-sb-zspec
+
+Mean blending entropy of LSST DP2 objects with a spectroscopic redshift, as a function of $z_\text{spec}$, using Euclid (orange) or HST (green) as reference. Open symbols: all objects ($S_\text{b} \geq 0$). Filled symbols: blends only ($S_\text{b} > 0$). Error bars are the standard error of the mean.
+```
+
+{numref}`fig-sb-zspec` shows that the mean $S_\text{b}$ of all objects increases with redshift, from about 0.01 at $z_\text{spec} < 0.1$ to about 0.1 at $z_\text{spec} \simeq 1.35$, for both reference surveys. Among blends, the mean $S_\text{b}$ is roughly constant up to $z_\text{spec} \simeq 0.8$, about 0.3 for Euclid and 0.21 for HST, and then rises to 0.44 and 0.28 at $z_\text{spec} \simeq 1.35$. Distant galaxies are both more often blended and more ambiguously blended.
+
+For {numref}`fig-sb-photoz`, we divide the width of each object by the median width of isolated objects ($S_\text{b} = 0$) in the same 0.1 mag bin of $i$-band magnitude, which removes the dependence of the width on magnitude. We then take the median ratio in $S_\text{b}$ bins, separately in three ranges of $i$ magnitude, and estimate its uncertainty with 100 bootstrap resamples; bins with fewer than 30 objects are not shown.
+
+```{figure} assets/plots/photoz_error_vs_sb.png
+:name: fig-sb-photoz
+
+Median photo-z width $\Delta z_{68}/(1+z)$, divided by the median width of isolated objects ($S_\text{b} = 0$) with the same $i$-band magnitude, as a function of $S_\text{b}$(LSST, Euclid). Solid lines: BPZ. Dashed lines: KNN. Darker shades are fainter magnitude ranges. Dotted vertical lines mark $\ln 2$ and $\ln 3$, the maximum $S_\text{b}$ for two and three equally matched galaxies. Error bars are bootstrap errors on the median.
+```
+
+Unrecognized blends have wider photo-z posteriors than isolated objects of the same magnitude ({numref}`fig-sb-photoz`). The effect is strongest for bright objects: at $23 < i < 24$, the BPZ width increases by 16% already at small $S_\text{b}$ and by 45% at $S_\text{b} \simeq 1.25$. At $24 < i < 25$, the increase is 7–18% for both BPZ and KNN. At $25 < i < 26$, BPZ shows no increase and KNN up to 15% at the highest $S_\text{b}$. This is consistent with the photo-z uncertainty of faint objects being dominated by photometric noise. Because the widths are compared at fixed magnitude, these increases come from blending itself, not from blends being brighter.
+
 
 ## Discussion
 In this technote, we matched LSST DP2 objects to Euclid DR1 and HST galaxies in the ECDFS with a FoF + EOT procedure and found that $16.7\%$ of the LSST–Euclid groups and $40.8\%$ of the LSST–HST groups contain more galaxies than LSST objects, i.e. contain unrecognized blends ($18.2\%$ and $46.8\%$ of matched objects). We used the blending entropy $S_\text{b}$ to show that the two reference surveys give comparable fractions of ambiguous blends down to $i \simeq 24$, where about one in five DP2 objects is an ambiguous blend.
