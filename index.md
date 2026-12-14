@@ -94,7 +94,7 @@ Example of a high-$S_\text{b}$ blend. Upper left: LSST DP2 cutout with $i,r,g$ b
 ```
 
 {numref}`fig-high-sb-image` shows an example of a high-blending-entropy system with one object and two galaxies. The object overlaps with both galaxies and has a similar magnitude to both of them, making its association with either of the two galaxies ambiguous.
-The blending entropy for this object, with *Euclid* as the reference, is $S_\text{b} = 0.65$ and $S_\text{b} = 0.80$ with HST as the reference.
+The blending entropy for this object, with *Euclid* as the reference, is $S_\text{b} = 0.55$ and $S_\text{b} = 0.80$ with HST as the reference.
 
 ```{figure} ./assets/DR1_low_sb_blend_lsst_euclid_hst.png
 :name: fig-low-sb-image
