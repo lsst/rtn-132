@@ -227,6 +227,15 @@ HST F814W fit:
 - $c_0 = 0.043$
 - $c_i = 0.995$
 
+### Performance of the other DP2 photometric redshift algorithms
+
+```{figure} ./assets/plots/sb_photoz_specz_appendix.png
+:name: fig-sb-photoz-specz-appendix
+
+Photometric redshift performance of the three DP2 algorithms (DNF and GPz) as a function of the blending entropy $S_\mathrm{b}$. The reference redshifts $z_\mathrm{ref}$ come from the compilation of public redshift catalogues that the Rubin photo-z team matched to DP2 to train and test the DP2 photo-z algorithms {cite:p}`RTN-124`. From it we keep only spectroscopic and grism redshifts of objects that were not used for training, for extended objects with $17 \leq i \leq 24.5$ inside the *Euclid* footprint and use $\delta z = (z_\mathrm{best} - z_\mathrm{ref}) / (1 + z_\mathrm{ref})$. Points are the objects of each $S_\mathrm{b}$ class with errors from 200 bootstrap resamplings. Bars are the one-to-one objects weighted to the $i$-band magnitude and size ($T/T_\mathrm{PSF}$) distribution of each class, so that a difference between a point and its bar comes from blending and not from the brightness or size of the objects. We do not include the kNN algorithm in this analysis because its redshifts on our sample are much closer to the reference redshifts than its performance on the {cite:t}`RTN-124` test set allows. It could suggests that part of our sample overlaps with its training set.
+```
+
+
 ## References
 
 ```{bibliography}
