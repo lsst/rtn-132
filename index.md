@@ -160,7 +160,7 @@ After applying the $S_\text{b} > 0.2$ cut, the fractions of ambiguous blends obt
 
 ### Blending entropy, redshift and photometric redshifts
 
-Blending is expected to increase with redshift, since distant galaxies are smaller and fainter and project onto a larger number of foreground and background objects. {numref}`fig-frac-sb-z` shows the fraction of LSST objects with $S_\text{b} > 0.2$ as a function of spectroscopic and photometric redshifts from {cite:t}`RTN-124`.
+The fraction of ambiguous blends is expected to increase with redshift because distant galaxies are detected at lower signal-to-noise ratio which makes their association with LSST objects more ambiguous. {numref}`fig-frac-sb-z` shows the fraction of LSST objects with $S_\text{b} > 0.2$ as a function of spectroscopic and photometric redshifts from {cite:t}`RTN-124`.
 
 ```{figure} assets/plots/frac_Sb_gt_0.2_vs_zspec_zphot.png
 :name: fig-frac-sb-z
@@ -168,14 +168,14 @@ Blending is expected to increase with redshift, since distant galaxies are small
 Fraction of LSST objects with $S_\mathrm{b} > 0.2$ with either *Euclid* (in orange) or HST (green) as reference survey, as a function of the spectroscopic redshift (left, objects of the {cite:t}`RTN-124` compilation) and of the FlexZBoost photometric redshift (right, all objects). Bins are evenly spaced in $\sqrt{z}$. Errors are binomial.
 ```
 
-The fraction of blends increases with redshift in both panels. HST finds more blends than *Euclid* at all redshifts and the gap grows with $z$. This is again due to the fact that HST detects fainter galaxies that *Euclid* doesn't which makes low entropy blends. The *Euclid* fraction levels off above $z \simeq 1.2$, likely because many high-redshift companions are too faint or small for *Euclid* to detect. *Euclid* therefore gives a lower limit on blending at $z \gtrsim 1$.
+The fraction of blends increases with redshift in both panels. HST finds more blends than *Euclid* at all redshifts and the gap grows with $z$. This is again because HST detects faint galaxies that Euclid misses, which increases the blending entropy of some LSST objects above the 0.2 threshold. The *Euclid* fraction levels off above $z \simeq 1.2$, likely because many high-redshift companions are too faint or small for *Euclid* to detect. *Euclid* therefore gives a lower limit on blending at $z \gtrsim 1$.
 
 
 We now test whether blending, as quantified by the blending entropy, degrades the photometric redshifts of DP2. {numref}`fig-sb-photoz-specz` compares the point estimates $z_\mathrm{best}$ of three of the DP2 algorithms with reference redshifts, for four classes of $S_\text{b}$:
 
 - **$S_\text{b} = 0$**: one-to-one objects;
-- **$0 < S_\text{b} < 0.68$**: blends dominated by one galaxy;
-- **$0.68 \leq S_\text{b} < 0.70$**: $S_\text{b} \simeq \ln (2)$, blends of two galaxies of similar flux, the most ambiguous case for two galaxies;
+- **$0 < S_\text{b} < 0.65$**: blends dominated by one galaxy;
+- **$0.65 \leq S_\text{b} < 0.70$**: $S_\text{b} \simeq \ln (2)$, blends of two galaxies of similar flux, the most ambiguous case for two galaxies;
 - **$S_\text{b} \geq 0.70$**: blends that, since $S_\text{b}$ cannot exceed $\ln (2)$ with two galaxies, involve at least three galaxies.
 
 ```{figure} assets/plots/sb_photoz_specz.png
